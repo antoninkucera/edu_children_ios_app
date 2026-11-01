@@ -23,6 +23,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
   const [mathAnswer, setMathAnswer] = useState<string>('');
   const [matchingSelectedLeft, setMatchingSelectedLeft] = useState<string | null>(null);
   const [matchingMatched, setMatchingMatched] = useState<string[]>([]);
+  const [matchingShuffledRight, setMatchingShuffledRight] = useState<{ left: string; right: string }[]>([]);
   const [fillBlankAnswers, setFillBlankAnswers] = useState<Record<number, string>>({});
   const [poemOrder, setPoemOrder] = useState<number[]>([]);
 
@@ -43,6 +44,20 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
     setFillBlankAnswers({});
     setFeedback(null);
     setShowExplanation(null);
+
+    if (currentExercise && currentExercise.type === 'matching') {
+      // Shuffle right items with Fisher-Yates algorithm
+      const shuffled = [...currentExercise.pairs];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      // If by chance 1st element matches and length > 1, swap to guarantee difference
+      if (shuffled.length > 1 && shuffled.every((item, idx) => item.left === currentExercise.pairs[idx].left)) {
+        [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+      }
+      setMatchingShuffledRight(shuffled);
+    }
 
     if (currentExercise && currentExercise.type === 'poem_order') {
       setPoemOrder(currentExercise.scrambledLines.map((_, i) => i));
@@ -265,7 +280,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
 
               {/* Right Column (shuffled order for challenge) */}
               <div className="space-y-2">
-                {currentExercise.pairs.map((pair, idx) => {
+                {matchingShuffledRight.map((pair, idx) => {
                   const isMatched = matchingMatched.includes(pair.left);
                   return (
                     <button
