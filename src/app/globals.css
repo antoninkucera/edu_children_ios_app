@@ -31,6 +31,14 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+}
+
 .animate-fade-in {
   animation: fadeIn 0.25s ease-out forwards;
 }

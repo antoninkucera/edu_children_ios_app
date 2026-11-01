@@ -39,13 +39,13 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
     const match = opt.match(/^(.*?)\s*\((.*?)\)$/);
     if (match) {
       return (
-        <span className="inline-block align-middle">
-          <span className="block text-base font-black text-slate-900 leading-tight">{match[1]}</span>
-          <span className="block text-xs font-semibold text-slate-500 mt-0.5">({match[2]})</span>
+        <span className="inline-block align-middle flex-1 min-w-0">
+          <span className="block text-sm sm:text-base font-black text-slate-900 leading-tight">{match[1]}</span>
+          <span className="block text-[11px] sm:text-xs font-semibold text-slate-500 mt-0.5">({match[2]})</span>
         </span>
       );
     }
-    return <span className="align-middle">{opt}</span>;
+    return <span className="align-middle text-sm sm:text-base font-bold flex-1 min-w-0">{opt}</span>;
   };
 
   // Initialize exercise state when current index changes
@@ -87,21 +87,21 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
 
   if (!currentExercise || isCompleted) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-amber-50 via-white to-amber-100 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-24 h-24 bg-amber-400 rounded-3xl flex items-center justify-center shadow-lg mb-6 animate-bounce">
-          <Sparkles className="w-14 h-14 text-white" />
+      <div className="h-[100dvh] max-h-[100dvh] bg-gradient-to-b from-amber-50 via-white to-amber-100 flex flex-col items-center justify-center p-5 text-center overflow-y-auto">
+        <div className="w-20 h-20 bg-amber-400 rounded-3xl flex items-center justify-center shadow-lg mb-4 animate-bounce">
+          <Sparkles className="w-12 h-12 text-white" />
         </div>
-        <h2 className="text-3xl font-black text-slate-900 mb-2">Lekce dokončena!</h2>
-        <p className="text-slate-600 font-bold mb-6">Skvělá práce, látku jsi zvládl(a) na jedničku.</p>
+        <h2 className="text-2xl font-black text-slate-900 mb-1">Lekce dokončena!</h2>
+        <p className="text-slate-600 font-bold text-xs mb-5">Skvělá práce, látku jsi zvládl(a) na jedničku.</p>
 
-        <div className="bg-white border-2 border-amber-200 rounded-2xl p-5 w-full max-w-sm shadow-md mb-8">
-          <div className="flex justify-between items-center py-2 border-b border-slate-100">
-            <span className="text-slate-500 font-bold">Získané XP</span>
-            <span className="text-amber-500 font-black text-xl">+{lesson.xpReward} XP</span>
+        <div className="bg-white border-2 border-amber-200 rounded-2xl p-4 w-full max-w-sm shadow-md mb-6">
+          <div className="flex justify-between items-center py-1.5 border-b border-slate-100">
+            <span className="text-slate-500 font-bold text-xs">Získané XP</span>
+            <span className="text-amber-500 font-black text-lg">+{lesson.xpReward} XP</span>
           </div>
-          <div className="flex justify-between items-center py-2">
-            <span className="text-slate-500 font-bold">Úspěšnost</span>
-            <span className="text-emerald-500 font-black text-xl">
+          <div className="flex justify-between items-center py-1.5">
+            <span className="text-slate-500 font-bold text-xs">Úspěšnost</span>
+            <span className="text-emerald-500 font-black text-lg">
               {totalAttempts > 0 ? Math.round((correctCount / totalAttempts) * 100) : 100}%
             </span>
           </div>
@@ -112,7 +112,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
             sounds.playClick();
             onFinish(lesson.xpReward, correctCount, totalAttempts);
           }}
-          className="w-full max-w-sm py-4 bg-brand-green hover:bg-brand-greenDark active:translate-y-1 text-white font-black text-lg rounded-2xl shadow-[0_5px_0_0_#46A302] transition-all"
+          className="w-full max-w-sm py-3.5 bg-brand-green hover:bg-brand-greenDark active:translate-y-1 text-white font-black text-base rounded-2xl shadow-[0_4px_0_0_#46A302] transition-all"
         >
           Pokračovat domů
         </button>
@@ -169,22 +169,22 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-between max-w-2xl mx-auto shadow-xl">
+    <div className="h-[100dvh] max-h-[100dvh] bg-slate-50 flex flex-col justify-between max-w-2xl mx-auto shadow-xl overflow-hidden">
       {/* Top progress bar header */}
-      <div className="p-4 bg-white border-b border-slate-200 flex items-center gap-4 sticky top-0 z-20">
+      <div className="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center gap-3 shrink-0 z-20">
         <button
           onClick={() => {
             if (confirm('Chceš opustit procvičování? Neuložený postup se ztratí.')) {
               onExit();
             }
           }}
-          className="text-slate-400 hover:text-slate-600 p-1"
+          className="text-slate-400 hover:text-slate-600 p-1 -ml-1"
         >
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5" />
         </button>
 
         {/* Duolingo style green bar */}
-        <div className="flex-1 h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+        <div className="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
           <div
             className="h-full bg-brand-green rounded-full transition-all duration-300"
             style={{ width: `${Math.max(6, progressPercent)}%` }}
@@ -192,27 +192,27 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
         </div>
       </div>
 
-      {/* Main Exercise Area */}
-      <div className="flex-1 p-5 flex flex-col justify-center">
+      {/* Main Exercise Area - Scrollable */}
+      <div className="flex-1 px-4 py-3 sm:py-4 overflow-y-auto flex flex-col justify-center">
         {/* MULTIPLE CHOICE */}
         {currentExercise.type === 'multiple_choice' && (
-          <div className="space-y-6">
-            <div className="flex items-start justify-between gap-3">
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+          <div className="space-y-3 sm:space-y-4">
+            <div className="flex items-start justify-between gap-2">
+              <h2 className="text-base sm:text-xl font-black text-slate-900 leading-snug">
                 {currentExercise.question}
               </h2>
               {currentExercise.speechText && (
                 <button
                   onClick={() => sounds.speakEnglish(currentExercise.speechText!)}
-                  className="p-3 bg-sky-100 hover:bg-sky-200 text-brand-blue rounded-2xl shrink-0 transition-transform active:scale-95 shadow-sm"
+                  className="p-2 sm:p-2.5 bg-sky-100 hover:bg-sky-200 text-brand-blue rounded-xl shrink-0 transition-transform active:scale-95 shadow-sm"
                   title="Poslechnout výslovnost"
                 >
-                  <Volume2 className="w-6 h-6" />
+                  <Volume2 className="w-5 h-5" />
                 </button>
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-1 gap-2 sm:gap-2.5">
               {currentExercise.options.map((opt, idx) => (
                 <button
                   key={idx}
@@ -221,13 +221,13 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
                     sounds.playClick();
                     setSelectedOption(idx);
                   }}
-                  className={`w-full p-4 rounded-2xl text-left font-bold text-base transition-all border-2 ${
+                  className={`w-full p-2.5 sm:p-3 rounded-xl text-left transition-all border-2 flex items-center ${
                     selectedOption === idx
-                      ? 'border-brand-blue bg-sky-50 text-brand-blueDark shadow-[0_4px_0_0_#1899D6]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-[0_3px_0_0_#e2e8f0]'
+                      ? 'border-brand-blue bg-sky-50 text-brand-blueDark shadow-[0_2px_0_0_#1899D6]'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-[0_2px_0_0_#e2e8f0]'
                   }`}
                 >
-                  <span className="inline-block w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-center leading-7 text-xs font-black mr-3 shrink-0">
+                  <span className="inline-block w-6 h-6 rounded-lg bg-slate-100 text-slate-500 text-center leading-6 text-[11px] font-black mr-2.5 shrink-0">
                     {String.fromCharCode(65 + idx)}
                   </span>
                   {renderOptionContent(opt)}
@@ -239,33 +239,33 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
 
         {/* LISTENING EXERCISE (POSLECH V ANGLIČTINĚ) */}
         {currentExercise.type === 'listening' && (
-          <div className="space-y-6 text-center">
-            <span className="text-xs font-black text-sky-600 uppercase tracking-wider bg-sky-100 px-3 py-1 rounded-full inline-block">
+          <div className="space-y-3 sm:space-y-4 text-center">
+            <span className="text-[10px] font-black text-sky-600 uppercase tracking-wider bg-sky-100 px-2.5 py-0.5 rounded-full inline-block">
               🎧 Anglický poslech
             </span>
 
-            <h2 className="text-xl font-black text-slate-900 leading-snug">
+            <h2 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
               {currentExercise.instruction}
             </h2>
 
-            {/* Big Interactive Speaker Button */}
-            <div className="py-2">
+            {/* Compact Speaker Button */}
+            <div className="py-1">
               <button
                 onClick={() => {
                   sounds.playClick();
                   sounds.speakEnglish(currentExercise.audioText);
                 }}
-                className="w-24 h-24 mx-auto bg-gradient-to-tr from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 active:scale-95 text-white rounded-3xl flex flex-col items-center justify-center shadow-lg shadow-sky-200 transition-all border-4 border-white"
+                className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-gradient-to-tr from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 active:scale-95 text-white rounded-2xl flex flex-col items-center justify-center shadow-md shadow-sky-200 transition-all border-2 border-white"
                 title="Přehrát zvuk znovu"
               >
-                <Volume2 className="w-10 h-10 animate-pulse" />
-                <span className="text-[10px] font-black uppercase mt-1 tracking-wider">Přehrát</span>
+                <Volume2 className="w-7 h-7 sm:w-8 sm:h-8 animate-pulse" />
+                <span className="text-[9px] font-black uppercase mt-0.5 tracking-wider">Přehrát</span>
               </button>
-              <p className="text-xs text-slate-400 font-bold mt-2">Klepni na reproduktor pro zopakování</p>
+              <p className="text-[10px] text-slate-400 font-bold mt-1">Klepni pro zopakování</p>
             </div>
 
             {/* Options */}
-            <div className="grid grid-cols-1 gap-3 text-left">
+            <div className="grid grid-cols-1 gap-2 sm:gap-2.5 text-left">
               {currentExercise.options.map((opt, idx) => (
                 <button
                   key={idx}
@@ -274,13 +274,13 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
                     sounds.playClick();
                     setSelectedOption(idx);
                   }}
-                  className={`w-full p-4 rounded-2xl text-left font-bold text-base transition-all border-2 flex items-center ${
+                  className={`w-full p-2.5 sm:p-3 rounded-xl text-left transition-all border-2 flex items-center ${
                     selectedOption === idx
-                      ? 'border-brand-blue bg-sky-50 text-brand-blueDark shadow-[0_4px_0_0_#1899D6]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-[0_3px_0_0_#e2e8f0]'
+                      ? 'border-brand-blue bg-sky-50 text-brand-blueDark shadow-[0_2px_0_0_#1899D6]'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-[0_2px_0_0_#e2e8f0]'
                   }`}
                 >
-                  <span className="inline-block w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-center leading-7 text-xs font-black mr-3 shrink-0">
+                  <span className="inline-block w-6 h-6 rounded-lg bg-slate-100 text-slate-500 text-center leading-6 text-[11px] font-black mr-2.5 shrink-0">
                     {String.fromCharCode(65 + idx)}
                   </span>
                   {renderOptionContent(opt)}
@@ -292,45 +292,42 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
 
         {/* MATH INPUT */}
         {currentExercise.type === 'math_input' && (
-          <div className="space-y-4 text-center">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+          <div className="space-y-2.5 sm:space-y-3 text-center">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900">
               {currentExercise.question}
             </h2>
 
             {/* Matýsek Visual Breakdown Tree (stříška do desítky) */}
             {currentExercise.breakdown && (
-              <div className="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-3.5 max-w-xs mx-auto text-center space-y-1.5 shadow-sm">
-                <span className="text-[10px] font-black uppercase text-amber-800 tracking-wider bg-amber-200/60 px-2 py-0.5 rounded-full">
-                  Rozklad do desítky (Matýsek)
+              <div className="bg-amber-50/90 border-2 border-amber-200 rounded-xl p-2 max-w-xs mx-auto text-center space-y-1 shadow-sm">
+                <span className="text-[9px] font-black uppercase text-amber-800 tracking-wider bg-amber-200/60 px-2 py-0.5 rounded-full">
+                  Rozklad do desítky
                 </span>
-                <div className="flex items-center justify-center gap-2 text-lg font-black text-slate-800 pt-1">
+                <div className="flex items-center justify-center gap-1.5 text-base font-black text-slate-800 pt-0.5">
                   <span>{currentExercise.breakdown.firstNumber}</span>
                   <span>{currentExercise.breakdown.operation}</span>
                   <div className="inline-flex flex-col items-center px-1">
-                    <span className="font-black text-amber-600 px-1.5 bg-white border border-amber-300 rounded-lg shadow-xs">
+                    <span className="font-black text-amber-600 px-1 bg-white border border-amber-300 rounded text-sm shadow-xs">
                       {currentExercise.breakdown.secondNumber}
                     </span>
-                    <span className="text-xs font-black text-amber-500 tracking-widest leading-none my-0.5">/ \</span>
-                    <span className="text-xs font-black text-slate-700 bg-amber-100/80 px-1.5 py-0.5 rounded-md">
+                    <span className="text-[10px] font-black text-amber-500 tracking-widest leading-none my-0.5">/ \</span>
+                    <span className="text-[11px] font-black text-slate-700 bg-amber-100/80 px-1 rounded">
                       {currentExercise.breakdown.stepToTen} &nbsp; {currentExercise.breakdown.stepRemainder}
                     </span>
                   </div>
                   <span>=</span>
                   <span className="text-brand-blue font-black">?</span>
                 </div>
-                <p className="text-[11px] text-slate-600 font-bold pt-1">
-                  {currentExercise.breakdown.firstNumber} {currentExercise.breakdown.operation} {currentExercise.breakdown.stepToTen} = 10, a pak {currentExercise.breakdown.operation === '+' ? '10 +' : '10 -'} {currentExercise.breakdown.stepRemainder}
-                </p>
               </div>
             )}
 
             {/* Display Answer Box */}
-            <div className="h-16 w-36 mx-auto bg-white border-3 border-brand-blue rounded-2xl flex items-center justify-center text-3xl font-black text-slate-800 shadow-inner">
+            <div className="h-12 w-28 mx-auto bg-white border-2 border-brand-blue rounded-xl flex items-center justify-center text-2xl font-black text-slate-800 shadow-inner">
               {mathAnswer || <span className="text-slate-300 font-normal">?</span>}
             </div>
 
             {/* Number Keypad */}
-            <div className="grid grid-cols-3 gap-2 max-w-xs mx-auto">
+            <div className="grid grid-cols-3 gap-1.5 max-w-xs mx-auto">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((num) => (
                 <button
                   key={num}
@@ -339,7 +336,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
                     sounds.playClick();
                     if (mathAnswer.length < 5) setMathAnswer((prev) => prev + num);
                   }}
-                  className={`p-3.5 bg-white border-2 border-slate-200 hover:border-slate-300 active:translate-y-1 font-black text-xl rounded-xl shadow-[0_3px_0_0_#cbd5e1] text-slate-800 ${
+                  className={`p-2.5 bg-white border-2 border-slate-200 hover:border-slate-300 active:translate-y-0.5 font-black text-lg rounded-xl shadow-[0_2px_0_0_#cbd5e1] text-slate-800 ${
                     num === 0 ? 'col-span-2' : ''
                   }`}
                 >
@@ -352,7 +349,7 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
                   sounds.playClick();
                   setMathAnswer((prev) => prev.slice(0, -1));
                 }}
-                className="p-3.5 bg-rose-50 border-2 border-rose-200 text-rose-600 font-black text-sm rounded-xl shadow-[0_3px_0_0_#fecdd3]"
+                className="p-2.5 bg-rose-50 border-2 border-rose-200 text-rose-600 font-black text-xs rounded-xl shadow-[0_2px_0_0_#fecdd3]"
               >
                 Smazat
               </button>
@@ -544,9 +541,9 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
         )}
       </div>
 
-      {/* Bottom Action / Feedback Area */}
+      {/* Bottom Action / Feedback Area - Pinned to bottom with safe area padding */}
       <div
-        className={`p-4 border-t transition-all ${
+        className={`px-4 pt-2.5 pb-safe border-t transition-all shrink-0 z-20 ${
           feedback === 'correct'
             ? 'bg-emerald-100 border-emerald-300'
             : feedback === 'incorrect'
@@ -557,42 +554,42 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
         {feedback === null ? (
           <button
             onClick={handleVerify}
-            className="w-full py-4 bg-brand-green hover:bg-brand-greenDark active:translate-y-1 text-white font-black text-lg rounded-2xl shadow-[0_5px_0_0_#46A302] transition-all"
+            className="w-full py-3 bg-brand-green hover:bg-brand-greenDark active:translate-y-0.5 text-white font-black text-base rounded-xl shadow-[0_4px_0_0_#46A302] transition-all"
           >
             Zkontrolovat
           </button>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2">
             <div className="flex items-center gap-2">
               {feedback === 'correct' ? (
                 <>
-                  <CheckCircle className="w-7 h-7 text-emerald-600 fill-emerald-200" />
-                  <span className="text-xl font-black text-emerald-800">Skvěle! Správně!</span>
+                  <CheckCircle className="w-5 h-5 text-emerald-600 fill-emerald-200" />
+                  <span className="text-base font-black text-emerald-800">Skvěle! Správně!</span>
                 </>
               ) : (
                 <>
-                  <AlertCircle className="w-7 h-7 text-rose-600 fill-rose-200" />
-                  <span className="text-xl font-black text-rose-800">Ještě to zkusíme...</span>
+                  <AlertCircle className="w-5 h-5 text-rose-600 fill-rose-200" />
+                  <span className="text-base font-black text-rose-800">Ještě to zkusíme...</span>
                 </>
               )}
             </div>
 
             {showExplanation && (
-              <p className={`text-xs font-bold ${feedback === 'correct' ? 'text-emerald-700' : 'text-rose-700'}`}>
+              <p className={`text-[11px] font-bold ${feedback === 'correct' ? 'text-emerald-700' : 'text-rose-700'}`}>
                 {showExplanation}
               </p>
             )}
 
             <button
               onClick={handleNext}
-              className={`w-full py-3.5 text-white font-black text-base rounded-xl flex items-center justify-center gap-2 shadow-md transition-all ${
+              className={`w-full py-2.5 text-white font-black text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all ${
                 feedback === 'correct'
                   ? 'bg-emerald-600 hover:bg-emerald-700'
                   : 'bg-rose-600 hover:bg-rose-700'
               }`}
             >
               <span>Pokračovat</span>
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         )}
