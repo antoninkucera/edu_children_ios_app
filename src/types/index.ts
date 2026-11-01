@@ -85,6 +85,13 @@ export interface MathInputExercise {
   question: string;
   correctAnswer: number;
   hint?: string;
+  breakdown?: {
+    firstNumber: number;
+    operation: '+' | '-';
+    secondNumber: number;
+    stepToTen: number;
+    stepRemainder: number;
+  };
 }
 
 export type Exercise =

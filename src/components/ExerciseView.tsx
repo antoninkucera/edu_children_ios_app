@@ -292,10 +292,37 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
 
         {/* MATH INPUT */}
         {currentExercise.type === 'math_input' && (
-          <div className="space-y-6 text-center">
+          <div className="space-y-4 text-center">
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
               {currentExercise.question}
             </h2>
+
+            {/* Matýsek Visual Breakdown Tree (stříška do desítky) */}
+            {currentExercise.breakdown && (
+              <div className="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-3.5 max-w-xs mx-auto text-center space-y-1.5 shadow-sm">
+                <span className="text-[10px] font-black uppercase text-amber-800 tracking-wider bg-amber-200/60 px-2 py-0.5 rounded-full">
+                  Rozklad do desítky (Matýsek)
+                </span>
+                <div className="flex items-center justify-center gap-2 text-lg font-black text-slate-800 pt-1">
+                  <span>{currentExercise.breakdown.firstNumber}</span>
+                  <span>{currentExercise.breakdown.operation}</span>
+                  <div className="inline-flex flex-col items-center px-1">
+                    <span className="font-black text-amber-600 px-1.5 bg-white border border-amber-300 rounded-lg shadow-xs">
+                      {currentExercise.breakdown.secondNumber}
+                    </span>
+                    <span className="text-xs font-black text-amber-500 tracking-widest leading-none my-0.5">/ \</span>
+                    <span className="text-xs font-black text-slate-700 bg-amber-100/80 px-1.5 py-0.5 rounded-md">
+                      {currentExercise.breakdown.stepToTen} &nbsp; {currentExercise.breakdown.stepRemainder}
+                    </span>
+                  </div>
+                  <span>=</span>
+                  <span className="text-brand-blue font-black">?</span>
+                </div>
+                <p className="text-[11px] text-slate-600 font-bold pt-1">
+                  {currentExercise.breakdown.firstNumber} {currentExercise.breakdown.operation} {currentExercise.breakdown.stepToTen} = 10, a pak {currentExercise.breakdown.operation === '+' ? '10 +' : '10 -'} {currentExercise.breakdown.stepRemainder}
+                </p>
+              </div>
+            )}
 
             {/* Display Answer Box */}
             <div className="h-16 w-36 mx-auto bg-white border-3 border-brand-blue rounded-2xl flex items-center justify-center text-3xl font-black text-slate-800 shadow-inner">
