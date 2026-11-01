@@ -35,6 +35,19 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
   const currentExercise = exercisesQueue[currentIndex];
   const progressPercent = Math.min(100, Math.round(((lesson.exercises.length - exercisesQueue.length + currentIndex) / lesson.exercises.length) * 100));
 
+  const renderOptionContent = (opt: string) => {
+    const match = opt.match(/^(.*?)\s*\((.*?)\)$/);
+    if (match) {
+      return (
+        <span className="inline-block align-middle">
+          <span className="block text-base font-black text-slate-900 leading-tight">{match[1]}</span>
+          <span className="block text-xs font-semibold text-slate-500 mt-0.5">({match[2]})</span>
+        </span>
+      );
+    }
+    return <span className="align-middle">{opt}</span>;
+  };
+
   // Initialize exercise state when current index changes
   useEffect(() => {
     setSelectedOption(null);
@@ -214,10 +227,10 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-[0_3px_0_0_#e2e8f0]'
                   }`}
                 >
-                  <span className="inline-block w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-center leading-7 text-xs font-black mr-3">
+                  <span className="inline-block w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-center leading-7 text-xs font-black mr-3 shrink-0">
                     {String.fromCharCode(65 + idx)}
                   </span>
-                  {opt}
+                  {renderOptionContent(opt)}
                 </button>
               ))}
             </div>
@@ -261,16 +274,16 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
                     sounds.playClick();
                     setSelectedOption(idx);
                   }}
-                  className={`w-full p-4 rounded-2xl text-left font-bold text-base transition-all border-2 ${
+                  className={`w-full p-4 rounded-2xl text-left font-bold text-base transition-all border-2 flex items-center ${
                     selectedOption === idx
                       ? 'border-brand-blue bg-sky-50 text-brand-blueDark shadow-[0_4px_0_0_#1899D6]'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-[0_3px_0_0_#e2e8f0]'
                   }`}
                 >
-                  <span className="inline-block w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-center leading-7 text-xs font-black mr-3">
+                  <span className="inline-block w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-center leading-7 text-xs font-black mr-3 shrink-0">
                     {String.fromCharCode(65 + idx)}
                   </span>
-                  {opt}
+                  {renderOptionContent(opt)}
                 </button>
               ))}
             </div>
