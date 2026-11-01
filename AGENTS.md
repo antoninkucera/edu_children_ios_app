@@ -4,12 +4,14 @@
 Educational mobile application ("home Duolingo") for children to practice school subjects on their iPhones.
 
 ## Target Audience & Subjects
-- **2nd Grade (~8 years old):**
-  - Mathematics (matematika)
-  - English (angličtina)
-  - Poetry / Memorization (básničky)
-  - General Studies / Science & Society (prvouka)
-- **5th Grade (~11 years old):**
+- **2nd Grade (~8 years old - Matyáš):**
+  - **Mathematics (matematika):** *Procvičujeme s Matýskem – Počítání do dvaceti s přechodem přes desítku* (Nová škola - NNS).
+  - **General Studies (prvouka):** *Já a můj svět – Prvouka pro 2. ročník* (Učebnice a pracovní sešit, Nová škola - NNS). Topics: Škola a okolí, podzim v přírodě, rodina, bezpečnost a zdraví.
+  - **English (angličtina):**
+    - School: *Happy House 2 (3rd edition)* – Oxford University Press.
+    - Private tutor Kate (*Kate English*): Custom lessons (Days of week, months, food, numbers, alphabet spelling, instructions) + Football English (FC Barcelona, Wolves, Lamine Yamal, Cristiano Ronaldo) + **Listening Comprehension (poslech)**.
+  - **Poetry / Memorization (básničky):** Verse ordering, rhyme completion, memory training.
+- **5th Grade (~11 years old - Adélka):**
   - Homeland Studies / Geography & History (vlastivěda)
   - Natural Sciences (přírodověda)
   - Mathematics (matematika)

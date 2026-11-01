@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Exercise, Lesson } from '../types';
 import { sounds } from '../lib/audio';
 import confetti from 'canvas-confetti';
-import { X, CheckCircle, AlertCircle, ArrowRight, Sparkles, HelpCircle } from 'lucide-react';
+import { X, CheckCircle, AlertCircle, ArrowRight, Sparkles, HelpCircle, Volume2 } from 'lucide-react';
 
 interface ExerciseViewProps {
   lesson: Lesson;
@@ -62,6 +62,14 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
     if (currentExercise && currentExercise.type === 'poem_order') {
       setPoemOrder(currentExercise.scrambledLines.map((_, i) => i));
     }
+
+    if (currentExercise && currentExercise.type === 'listening') {
+      // Auto-play listening audio with small delay
+      const timer = setTimeout(() => {
+        sounds.speakEnglish(currentExercise.audioText);
+      }, 400);
+      return () => clearTimeout(timer);
+    }
   }, [currentIndex, currentExercise]);
 
   if (!currentExercise || isCompleted) {
@@ -105,6 +113,9 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
     let explanationText: string | undefined = undefined;
 
     if (currentExercise.type === 'multiple_choice') {
+      isCorrect = selectedOption === currentExercise.correctIndex;
+      explanationText = currentExercise.explanation;
+    } else if (currentExercise.type === 'listening') {
       isCorrect = selectedOption === currentExercise.correctIndex;
       explanationText = currentExercise.explanation;
     } else if (currentExercise.type === 'math_input') {
@@ -173,11 +184,75 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
         {/* MULTIPLE CHOICE */}
         {currentExercise.type === 'multiple_choice' && (
           <div className="space-y-6">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
-              {currentExercise.question}
-            </h2>
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                {currentExercise.question}
+              </h2>
+              {currentExercise.speechText && (
+                <button
+                  onClick={() => sounds.speakEnglish(currentExercise.speechText!)}
+                  className="p-3 bg-sky-100 hover:bg-sky-200 text-brand-blue rounded-2xl shrink-0 transition-transform active:scale-95 shadow-sm"
+                  title="Poslechnout výslovnost"
+                >
+                  <Volume2 className="w-6 h-6" />
+                </button>
+              )}
+            </div>
 
             <div className="grid grid-cols-1 gap-3">
+              {currentExercise.options.map((opt, idx) => (
+                <button
+                  key={idx}
+                  disabled={feedback !== null}
+                  onClick={() => {
+                    sounds.playClick();
+                    setSelectedOption(idx);
+                  }}
+                  className={`w-full p-4 rounded-2xl text-left font-bold text-base transition-all border-2 ${
+                    selectedOption === idx
+                      ? 'border-brand-blue bg-sky-50 text-brand-blueDark shadow-[0_4px_0_0_#1899D6]'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-[0_3px_0_0_#e2e8f0]'
+                  }`}
+                >
+                  <span className="inline-block w-7 h-7 rounded-lg bg-slate-100 text-slate-500 text-center leading-7 text-xs font-black mr-3">
+                    {String.fromCharCode(65 + idx)}
+                  </span>
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* LISTENING EXERCISE (POSLECH V ANGLIČTINĚ) */}
+        {currentExercise.type === 'listening' && (
+          <div className="space-y-6 text-center">
+            <span className="text-xs font-black text-sky-600 uppercase tracking-wider bg-sky-100 px-3 py-1 rounded-full inline-block">
+              🎧 Anglický poslech
+            </span>
+
+            <h2 className="text-xl font-black text-slate-900 leading-snug">
+              {currentExercise.instruction}
+            </h2>
+
+            {/* Big Interactive Speaker Button */}
+            <div className="py-2">
+              <button
+                onClick={() => {
+                  sounds.playClick();
+                  sounds.speakEnglish(currentExercise.audioText);
+                }}
+                className="w-24 h-24 mx-auto bg-gradient-to-tr from-sky-400 to-blue-600 hover:from-sky-500 hover:to-blue-700 active:scale-95 text-white rounded-3xl flex flex-col items-center justify-center shadow-lg shadow-sky-200 transition-all border-4 border-white"
+                title="Přehrát zvuk znovu"
+              >
+                <Volume2 className="w-10 h-10 animate-pulse" />
+                <span className="text-[10px] font-black uppercase mt-1 tracking-wider">Přehrát</span>
+              </button>
+              <p className="text-xs text-slate-400 font-bold mt-2">Klepni na reproduktor pro zopakování</p>
+            </div>
+
+            {/* Options */}
+            <div className="grid grid-cols-1 gap-3 text-left">
               {currentExercise.options.map((opt, idx) => (
                 <button
                   key={idx}
@@ -262,6 +337,9 @@ export const ExerciseView: React.FC<ExerciseViewProps> = ({ lesson, onFinish, on
                       disabled={isMatched || feedback !== null}
                       onClick={() => {
                         sounds.playClick();
+                        if (pair.leftSpeech) {
+                          sounds.speakEnglish(pair.leftSpeech);
+                        }
                         setMatchingSelectedLeft(pair.left);
                       }}
                       className={`w-full p-3.5 rounded-xl font-bold text-sm text-left border-2 transition-all ${

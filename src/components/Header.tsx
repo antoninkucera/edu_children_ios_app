@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
-            <span className="text-sm">🦊</span> 2. třída
+            <span className="text-sm">⚽</span> Matyáš (2.)
           </button>
           <button
             onClick={() => {
@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
-            <span className="text-sm">🚀</span> 5. třída
+            <span className="text-sm">🌟</span> Adélka (5.)
           </button>
         </div>
 

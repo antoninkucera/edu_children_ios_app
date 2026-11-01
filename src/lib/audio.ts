@@ -137,6 +137,29 @@ class SoundEffects {
     osc.start(now);
     osc.stop(now + 0.05);
   }
+
+  public speakEnglish(text: string, rate: number = 0.85) {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel(); // Stop any pending speech
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = rate; // Slightly slower for children's learning clarity
+
+      // Find an English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice = voices.find(
+        (v) => (v.lang.startsWith('en') || v.lang.includes('US') || v.lang.includes('GB')) && !v.name.includes('Bad')
+      );
+      if (englishVoice) {
+        utterance.voice = englishVoice;
+      }
+
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      console.warn('Speech synthesis failed:', e);
+    }
+  }
 }
 
 export const sounds = new SoundEffects();

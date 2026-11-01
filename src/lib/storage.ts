@@ -1,10 +1,10 @@
 import { Lesson, ParentSettings, RewardItem, UserProfile } from '../types';
 import { INITIAL_LESSONS } from '../data/initialContent';
 
-const PROFILES_STORAGE_KEY = 'edu_app_profiles_v1';
-const ACTIVE_PROFILE_KEY = 'edu_app_active_profile_v1';
-const LESSONS_STORAGE_KEY = 'edu_app_lessons_v1';
-const PARENT_SETTINGS_KEY = 'edu_app_parent_settings_v1';
+const PROFILES_STORAGE_KEY = 'edu_app_profiles_v2';
+const ACTIVE_PROFILE_KEY = 'edu_app_active_profile_v2';
+const LESSONS_STORAGE_KEY = 'edu_app_lessons_v2';
+const PARENT_SETTINGS_KEY = 'edu_app_parent_settings_v2';
 
 const DEFAULT_REWARDS: RewardItem[] = [
   { id: 'r1', title: '30 minut hraní na konzoli / mobilu', costXp: 100, icon: 'Gamepad2', claimed: false },
@@ -17,9 +17,9 @@ const DEFAULT_REWARDS: RewardItem[] = [
 const DEFAULT_PROFILES: Record<string, UserProfile> = {
   child_2: {
     id: 'child_2',
-    name: 'Mladší žák (2. třída)',
+    name: 'Matyáš (2. třída)',
     grade: 2,
-    avatar: '🦊',
+    avatar: '⚽',
     themeColor: 'amber',
     xp: 45,
     streak: 2,
@@ -30,9 +30,9 @@ const DEFAULT_PROFILES: Record<string, UserProfile> = {
   },
   child_5: {
     id: 'child_5',
-    name: 'Starší žák (5. třída)',
+    name: 'Adélka (5. třída)',
     grade: 5,
-    avatar: '🚀',
+    avatar: '🌟',
     themeColor: 'blue',
     xp: 70,
     streak: 3,

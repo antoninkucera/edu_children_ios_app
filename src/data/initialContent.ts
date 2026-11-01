@@ -1,22 +1,30 @@
 import { Lesson, SubjectMeta } from '../types';
 
 export const SUBJECTS: SubjectMeta[] = [
-  // 2nd Grade Subjects
+  // 2nd Grade Subjects (Matyáš)
   {
     id: 'matematika',
-    name: 'Matematika',
+    name: 'Matematika (Matýsek)',
     grade: 2,
     color: 'from-amber-400 to-orange-500',
     iconName: 'Calculator',
-    description: 'Počítání do 20 a 100, malá násobilka',
+    description: 'Počítání do 20 s přechodem přes desítku dle sešitu',
   },
   {
     id: 'anglictina',
-    name: 'Angličtina',
+    name: 'Angličtina (Kate & Happy House)',
     grade: 2,
     color: 'from-sky-400 to-blue-600',
     iconName: 'Languages',
-    description: 'Barvy, zvířata, čísla a základní slovíčka',
+    description: 'Kate English, poslech s porozuměním, fotbal a Happy House 2',
+  },
+  {
+    id: 'prvouka',
+    name: 'Prvouka (Já a můj svět)',
+    grade: 2,
+    color: 'from-emerald-400 to-green-600',
+    iconName: 'Sprout',
+    description: 'Cesta do školy, podzim v přírodě a první pomoc',
   },
   {
     id: 'basnicky',
@@ -26,16 +34,8 @@ export const SUBJECTS: SubjectMeta[] = [
     iconName: 'BookHeart',
     description: 'Trénink paměti, rýmy a básně do školy',
   },
-  {
-    id: 'prvouka',
-    name: 'Prvouka',
-    grade: 2,
-    color: 'from-emerald-400 to-green-600',
-    iconName: 'Sprout',
-    description: 'Příroda, roční období a svět kolem nás',
-  },
 
-  // 5th Grade Subjects
+  // 5th Grade Subjects (Adélka)
   {
     id: 'vlastiveda',
     name: 'Vlastivěda',
@@ -71,120 +71,345 @@ export const SUBJECTS: SubjectMeta[] = [
 ];
 
 export const INITIAL_LESSONS: Lesson[] = [
-  // --- 2. TŘÍDA: MATEMATIKA ---
+  // =========================================================================
+  // 2. TŘÍDA: ANGLIČTINA (KATE ENGLISH + HAPPY HOUSE 2 + POSLECH)
+  // =========================================================================
   {
-    id: 'g2_math_1',
-    subjectId: 'matematika',
+    id: 'g2_kate_football_food',
+    subjectId: 'anglictina',
     grade: 2,
-    title: 'Sčítání a odčítání do 20 s přechodem',
-    description: 'Procvič si rychlé počítání přes desítku!',
-    xpReward: 25,
+    title: 'Kate: Football English & Food (s poslechem)',
+    description: 'Fotbalová hvězda, oblíbené jídlo a poslechová cvičení od lektorky Kate.',
+    xpReward: 35,
     exercises: [
       {
-        id: 'g2_m_1',
-        type: 'multiple_choice',
-        question: 'Kolik je 8 + 7?',
-        options: ['14', '15', '16', '13'],
-        correctIndex: 1,
-        explanation: '8 + 2 = 10, a zbývá 5, takže 10 + 5 = 15.',
-      },
-      {
-        id: 'g2_m_2',
-        type: 'math_input',
-        question: 'Vypočítej: 14 - 6 = ?',
-        correctAnswer: 8,
-        hint: '14 - 4 = 10, a 10 - 2 = 8',
-      },
-      {
-        id: 'g2_m_3',
-        type: 'multiple_choice',
-        question: 'Kolik je 9 + 6?',
-        options: ['15', '14', '16', '17'],
+        id: 'kate_l1',
+        type: 'listening',
+        audioText: 'My favourite pizza is salami and cheese.',
+        instruction: 'Poslechni si větu a vyber správný český překlad:',
+        options: [
+          'Moje oblíbená pizza je salámová se sýrem.',
+          'Mám rád šunkovou pizzu se žampiony.',
+          'Dneska budeme mít k večeři pizzu.',
+          'Nemám rád pizzu se sýrem.',
+        ],
         correctIndex: 0,
-        explanation: '9 + 1 = 10, a 10 + 5 = 15.',
+        explanation: '„My favourite pizza is salami and cheese“ = Moje oblíbená pizza je salámová se sýrem.',
       },
       {
-        id: 'g2_m_4',
-        type: 'math_input',
-        question: 'Vypočítej: 13 - 7 = ?',
-        correctAnswer: 6,
-        hint: '13 - 3 = 10, 10 - 4 = 6',
+        id: 'kate_l2',
+        type: 'multiple_choice',
+        question: 'Who is it? "He is 19. He is from Spain. He plays for FC Barcelona."',
+        speechText: 'He is 19. He is from Spain. He plays for FC Barcelona.',
+        options: ['Lamine Yamal', 'Cristiano Ronaldo', 'Kylian Mbappé', 'Lionel Messi'],
+        correctIndex: 0,
+        explanation: 'Ano! Lamine Yamal hraje za FC Barcelona a je ze Španělska.',
+      },
+      {
+        id: 'kate_l3',
+        type: 'listening',
+        audioText: 'Potatoes and fishfingers.',
+        instruction: 'Co lektorka Kate říká v angličtině?',
+        options: [
+          'Brambory a rybí prsty',
+          'Rýže a kuřecí maso',
+          'Treska se zeleninou',
+          'Hranolky s kečupem',
+        ],
+        correctIndex: 0,
+        explanation: '„Potatoes and fishfingers“ jsou brambory a rybí prsty.',
+      },
+      {
+        id: 'kate_l4',
+        type: 'matching',
+        instruction: 'Spoj fotbalová a pocitová slovíčka z hodiny:',
+        pairs: [
+          { left: 'tired', right: 'unavený', leftSpeech: 'tired' },
+          { left: 'fresh', right: 'čerstvý / plný sil', leftSpeech: 'fresh' },
+          { left: 'sometimes', right: 'někdy', leftSpeech: 'sometimes' },
+          { left: 'a football', right: 'fotbalový míč (kopačák)', leftSpeech: 'a football' },
+        ],
+      },
+      {
+        id: 'kate_l5',
+        type: 'listening',
+        audioText: 'He plays for the Wolves. He is from Czechia.',
+        instruction: 'Poslechni si indicii o fotbalistovi:',
+        options: [
+          'Hraje za Wolves a je z Česka.',
+          'Hraje za Barcelonu a je ze Španělska.',
+          'Hraje v Saúdské Arábii za Al-Nassr.',
+          'Hraje za Spartu v Lize mistrů.',
+        ],
+        correctIndex: 0,
+        explanation: '„He plays for the Wolves. He is from Czechia.“ (např. Vladimír Coufal / Láďa Krejčí v Anglii).',
       },
     ],
   },
   {
-    id: 'g2_math_2',
-    subjectId: 'matematika',
+    id: 'g2_kate_commands_games',
+    subjectId: 'anglictina',
     grade: 2,
-    title: 'Začínáme násobilku 2 a 3',
-    description: 'Skákání po dvou a třech.',
+    title: 'Kate: Games, Instructions & Hláskování',
+    description: 'Pokyny a kartičky z lekcí 01-03: Bring the yellow box, shuffle, your turn.',
     xpReward: 30,
     exercises: [
       {
-        id: 'g2_m2_1',
-        type: 'multiple_choice',
-        question: 'Kolik je 3 × 4?',
-        options: ['10', '12', '14', '9'],
-        correctIndex: 1,
-        explanation: '3 + 3 + 3 + 3 = 12.',
+        id: 'kate_g1',
+        type: 'listening',
+        audioText: 'Bring the yellow box, please.',
+        instruction: 'Co po tobě chce lektorka Kate?',
+        options: [
+          'Přines tu žlutou krabici, prosím.',
+          'Otevři modrou krabici.',
+          'Najdi tři červené pastelky.',
+          'Sedni si na židli.',
+        ],
+        correctIndex: 0,
+        explanation: '„Bring the yellow box“ = Přines tu žlutou krabici.',
       },
       {
-        id: 'g2_m2_2',
+        id: 'kate_g2',
         type: 'matching',
-        instruction: 'Spoj příklad se správným výsledkem:',
+        instruction: 'Spoj slovíčka z karetních her (Kate Lesson 03):',
         pairs: [
-          { left: '2 × 5', right: '10' },
-          { left: '2 × 8', right: '16' },
-          { left: '3 × 3', right: '9' },
-          { left: '3 × 6', right: '18' },
+          { left: 'shuffle', right: 'zamíchat karty', leftSpeech: 'shuffle' },
+          { left: 'draw', right: 'vytáhnout kartu', leftSpeech: 'draw' },
+          { left: 'your turn', right: 'jsi na řadě', leftSpeech: 'your turn' },
+          { left: 'guess', right: 'hádej', leftSpeech: 'guess' },
         ],
+      },
+      {
+        id: 'kate_g3',
+        type: 'multiple_choice',
+        question: 'Když ti někdo něco podává a řekne "Here you are", co to znamená?',
+        speechText: 'Here you are.',
+        options: ['Tady to máš / Na', 'Děkuji moc', 'Kde jsi byl?', 'Ahoj zítra'],
+        correctIndex: 0,
+        explanation: '„Here you are“ znamená česky „Tady to máš“ nebo „Na“.',
+      },
+      {
+        id: 'kate_g4',
+        type: 'listening',
+        audioText: 'What is your phone number?',
+        instruction: 'Poslechni si otázku a vyber její význam:',
+        options: [
+          'Jaké je tvoje telefonní číslo?',
+          'Kolik je ti let?',
+          'Kdy máš narozeniny?',
+          'Jak se jmenuješ?',
+        ],
+        correctIndex: 0,
+        explanation: '„What is your phone number?“ = Jaké je tvoje telefonní číslo?',
       },
     ],
   },
-
-  // --- 2. TŘÍDA: ANGLIČTINA ---
   {
-    id: 'g2_eng_1',
+    id: 'g2_happy_house_colors',
     subjectId: 'anglictina',
     grade: 2,
-    title: 'Barvy a zvířata (Colours & Animals)',
-    description: 'Základní slovíčka, která se ti budou hodit.',
+    title: 'Happy House 2: Colours & Animals',
+    description: 'Procvičování z učebnice Oxford Happy House 2.',
     xpReward: 25,
     exercises: [
       {
-        id: 'g2_e_1',
+        id: 'hh_1',
         type: 'matching',
-        instruction: 'Spoj anglické zvířátko s českým:',
+        instruction: 'Spoj barvy (klepnutím na slovo uslyšíš výslovnost):',
         pairs: [
-          { left: 'Dog', right: 'Pes' },
-          { left: 'Cat', right: 'Kočka' },
-          { left: 'Frog', right: 'Žába' },
-          { left: 'Bird', right: 'Pták' },
+          { left: 'Red', right: 'Červená', leftSpeech: 'Red' },
+          { left: 'Blue', right: 'Modrá', leftSpeech: 'Blue' },
+          { left: 'Green', right: 'Zelená', leftSpeech: 'Green' },
+          { left: 'Yellow', right: 'Žlutá', leftSpeech: 'Yellow' },
         ],
       },
       {
-        id: 'g2_e_2',
-        type: 'multiple_choice',
-        question: 'Jaká barva je "Yellow"?',
-        options: ['Zelená', 'Žlutá', 'Červená', 'Modrá'],
-        correctIndex: 1,
-        explanation: 'Yellow je žlutá jako sluníčko!',
-      },
-      {
-        id: 'g2_e_3',
-        type: 'matching',
-        instruction: 'Spoj barvy:',
-        pairs: [
-          { left: 'Red', right: 'Červená' },
-          { left: 'Blue', right: 'Modrá' },
-          { left: 'Green', right: 'Zelená' },
-          { left: 'Black', right: 'Černá' },
-        ],
+        id: 'hh_2',
+        type: 'listening',
+        audioText: 'A frog and a cat.',
+        instruction: 'Která dvě zvířátka zazněla?',
+        options: ['Žába a kočka', 'Pes a ptáček', 'Myš a kůň', 'Žába a pes'],
+        correctIndex: 0,
+        explanation: '„Frog“ = žába a „cat“ = kočka.',
       },
     ],
   },
 
-  // --- 2. TŘÍDA: BÁSNIČKY ---
+  // =========================================================================
+  // 2. TŘÍDA: MATEMATIKA (PROCVIČUJEME S MATÝSKEM - NOVÁ ŠKOLA)
+  // =========================================================================
+  {
+    id: 'g2_matysek_plus',
+    subjectId: 'matematika',
+    grade: 2,
+    title: 'Matýsek: Sčítání do 20 s přechodem desítky',
+    description: 'Příklady typu 9 + a 8 + s rozkladem přes 10 z pracovního sešitu.',
+    xpReward: 30,
+    exercises: [
+      {
+        id: 'mat_p1',
+        type: 'math_input',
+        question: 'Vypočítej: 9 + 4 = ?',
+        correctAnswer: 13,
+        hint: 'Rozlož si 4 na 1 a 3. Nejdřív 9 + 1 = 10, a pak 10 + 3 = 13.',
+      },
+      {
+        id: 'mat_p2',
+        type: 'math_input',
+        question: 'Vypočítej: 8 + 5 = ?',
+        correctAnswer: 13,
+        hint: '8 + 2 = 10, a zbývá 3, takže 10 + 3 = 13.',
+      },
+      {
+        id: 'mat_p3',
+        type: 'multiple_choice',
+        question: 'Jak rozložíme číslo 6 při příkladu 9 + 6?',
+        options: [
+          'Rozložíme 6 na 1 a 5 (9 + 1 = 10, 10 + 5 = 15)',
+          'Rozložíme 6 na 2 a 4',
+          'Rozložíme 6 na 3 a 3',
+        ],
+        correctIndex: 0,
+        explanation: 'K devítce potřebujeme 1 do desítky, takže 6 rozložíme na 1 a 5.',
+      },
+      {
+        id: 'mat_p4',
+        type: 'math_input',
+        question: 'Vypočítej: 8 + 7 = ?',
+        correctAnswer: 15,
+        hint: '8 + 2 = 10, 10 + 5 = 15.',
+      },
+      {
+        id: 'mat_p5',
+        type: 'multiple_choice',
+        question: 'Slovní úloha: Matýsek měl 7 jablek. Maminka mu ze zahrady přinesla ještě 6 jablek. Kolik má Matýsek celkem?',
+        options: ['13 jablek', '12 jablek', '14 jablek', '11 jablek'],
+        correctIndex: 0,
+        explanation: '7 + 6: 7 + 3 = 10, 10 + 3 = 13 jablek.',
+      },
+    ],
+  },
+  {
+    id: 'g2_matysek_minus',
+    subjectId: 'matematika',
+    grade: 2,
+    title: 'Matýsek: Odčítání do 20 s přechodem desítky',
+    description: 'Příklady typu 11 - , 12 - , 13 - s rozkladem na desítku.',
+    xpReward: 30,
+    exercises: [
+      {
+        id: 'mat_m1',
+        type: 'math_input',
+        question: 'Vypočítej: 12 - 5 = ?',
+        correctAnswer: 7,
+        hint: '12 - 2 = 10, a zbývá odečíst ještě 3: 10 - 3 = 7.',
+      },
+      {
+        id: 'mat_m2',
+        type: 'math_input',
+        question: 'Vypočítej: 14 - 8 = ?',
+        correctAnswer: 6,
+        hint: '14 - 4 = 10, a 10 - 4 = 6.',
+      },
+      {
+        id: 'mat_m3',
+        type: 'multiple_choice',
+        question: 'Který příklad má výsledek 9?',
+        options: ['15 - 6', '14 - 6', '12 - 4', '13 - 5'],
+        correctIndex: 0,
+        explanation: '15 - 5 = 10, 10 - 1 = 9. Správně je 15 - 6 = 9.',
+      },
+      {
+        id: 'mat_m4',
+        type: 'math_input',
+        question: 'Vypočítej: 13 - 7 = ?',
+        correctAnswer: 6,
+        hint: '13 - 3 = 10, 10 - 4 = 6.',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 2. TŘÍDA: PRVOUKA (JÁ A MŮJ SVĚT - NOVÁ ŠKOLA)
+  // =========================================================================
+  {
+    id: 'g2_prvouka_skola_doprava',
+    subjectId: 'prvouka',
+    grade: 2,
+    title: 'Já a můj svět: Cesta do školy a bezpečnost',
+    description: 'Dopravní pravidla pro chodce, semafor a čísla tísňového volání z učebnice Nové školy.',
+    xpReward: 30,
+    exercises: [
+      {
+        id: 'prv_d1',
+        type: 'multiple_choice',
+        question: 'Po které straně silnice chodí chodec, když u silnice není chodník?',
+        options: [
+          'Po levé straně (čelně proti protijedoucím autům)',
+          'Po pravé straně',
+          'Uprostřed silnice',
+        ],
+        correctIndex: 0,
+        explanation: 'Chodec bez chodníku chodí vždy po levé krajnici, aby viděl blížící se auta a řidiči viděli jeho.',
+      },
+      {
+        id: 'prv_d2',
+        type: 'matching',
+        instruction: 'Spoj důležitá telefonní čísla tísňového volání:',
+        pairs: [
+          { left: '150', right: 'Hasiči (oheň má nulu jako rybník)' },
+          { left: '155', right: 'Záchranná služba (pětka je jako vozíček)' },
+          { left: '158', right: 'Policie ČR (osmička má pouta)' },
+          { left: '112', right: 'Jednotné evropské číslo tísňového volání' },
+        ],
+      },
+      {
+        id: 'prv_d3',
+        type: 'multiple_choice',
+        question: 'Co musí mít chodec na sobě za snížené viditelnosti nebo za tmy na neosvětlené silnici?',
+        options: [
+          'Reflexní prvky (pásek, odrazku na batohu)',
+          'Sluneční brýle',
+          'Černou mikinu',
+        ],
+        correctIndex: 0,
+        explanation: 'Reflexní prvky odrážejí světlo reflektorů a řidič chodce uvidí na trojnásobnou vzdálenost.',
+      },
+    ],
+  },
+  {
+    id: 'g2_prvouka_podzim',
+    subjectId: 'prvouka',
+    grade: 2,
+    title: 'Já a můj svět: Podzim v přírodě',
+    description: 'Změny v přírodě, stěhovaví ptáci a příprava zvířat na zimu.',
+    xpReward: 25,
+    exercises: [
+      {
+        id: 'prv_p1',
+        type: 'matching',
+        instruction: 'Který pták odlétá na podzim do teplých krajin a který u nás zůstává?',
+        pairs: [
+          { left: 'Čáp bílý', right: 'Odlétá do Afriky' },
+          { left: 'Vlaštovka', right: 'Odlétá do teplých krajin' },
+          { left: 'Sýkora koňadra', right: 'Zůstává u nás v zimě' },
+          { left: 'Vrabec', right: 'Zůstává u nás v zimě' },
+        ],
+      },
+      {
+        id: 'prv_p2',
+        type: 'multiple_choice',
+        question: 'Které zvířátko si na podzim staví hnízdo z listí a prospí celou zimu (zimní spánek)?',
+        options: ['Ježek západní', 'Veverka obecná', 'Zajíc polní', 'Liška obecná'],
+        correctIndex: 0,
+        explanation: 'Ježek upadá do pravého zimního spánku (hibernace). Veverka nespí celou zimu, jen odpočívá a hledá oříšky.',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 2. TŘÍDA: BÁSNIČKY
+  // =========================================================================
   {
     id: 'g2_poem_1',
     subjectId: 'basnicky',
@@ -218,40 +443,9 @@ export const INITIAL_LESSONS: Lesson[] = [
     ],
   },
 
-  // --- 2. TŘÍDA: PRVOUKA ---
-  {
-    id: 'g2_prv_1',
-    subjectId: 'prvouka',
-    grade: 2,
-    title: 'Roční období a měsíce',
-    description: 'Jak se střídá jaro, léto, podzim a zima.',
-    xpReward: 25,
-    exercises: [
-      {
-        id: 'g2_pr_1',
-        type: 'multiple_choice',
-        question: 'Které roční období začíná v březnu, kdy kvetou sněženky?',
-        options: ['Podzim', 'Jaro', 'Léto', 'Zima'],
-        correctIndex: 1,
-        explanation: 'Jaro začíná 21. března a probouzí se příroda.',
-      },
-      {
-        id: 'g2_pr_2',
-        type: 'matching',
-        instruction: 'Spoj roční období s typickým znakem:',
-        pairs: [
-          { left: 'Jaro', right: 'Kvetou stromy a rodí se mláďata' },
-          { left: 'Léto', right: 'Prázdniny a dozrávají jahody' },
-          { left: 'Podzim', right: 'Padá listí a pouští se draci' },
-          { left: 'Zima', right: 'Sníh, mráz a Vánoce' },
-        ],
-      },
-    ],
-  },
-
-  // ================= 5. TŘÍDA =================
-
-  // --- 5. TŘÍDA: VLASTIVĚDA ---
+  // =========================================================================
+  // 5. TŘÍDA (ADÉLKA): VLASTIVĚDA, ČESKÝ JAZYK, PŘÍRODOVĚDA, MATEMATIKA
+  // =========================================================================
   {
     id: 'g5_vlast_1',
     subjectId: 'vlastiveda',
@@ -279,18 +473,8 @@ export const INITIAL_LESSONS: Lesson[] = [
           { left: 'Nové Město pražské', right: 'Rozšíření rozlohy Prahy' },
         ],
       },
-      {
-        id: 'g5_vl_3',
-        type: 'multiple_choice',
-        question: 'Kdo byl otcem Karla IV.?',
-        options: ['Přemysl Otakar II.', 'Jan Lucemburský', 'Jiří z Poděbrad', 'Rudolf II.'],
-        correctIndex: 1,
-        explanation: 'Jan Lucemburský, známý jako Král cizinec a udatný rytíř.',
-      },
     ],
   },
-
-  // --- 5. TŘÍDA: ČESKÝ JAZYK ---
   {
     id: 'g5_cj_1',
     subjectId: 'cesky-jazyk',
@@ -320,19 +504,8 @@ export const INITIAL_LESSONS: Lesson[] = [
         correctIndex: 0,
         explanation: 'Slovo "děti" je v množném čísle rodu ženského (ty děti), proto píšeme měkké i v kořeni, ale v přísudku -y (hrály).',
       },
-      {
-        id: 'g5_cj_ex3',
-        type: 'fill_blank',
-        instruction: 'Doplň správné koncovky:',
-        sentenceWithBlanks: 'Koťata spal_ v pelíšku a psi hlasitě štěkal_.',
-        optionsPool: ['a', 'i', 'y'],
-        correctAnswers: ['a', 'i'],
-        explanation: 'Koťata (rod střední, ta koťata) -> spala. Psi (rod mužský životný, ti psi) -> štěkali.',
-      },
     ],
   },
-
-  // --- 5. TŘÍDA: PŘÍRODOVĚDA ---
   {
     id: 'g5_prirod_1',
     subjectId: 'prirodoveda',
@@ -362,8 +535,6 @@ export const INITIAL_LESSONS: Lesson[] = [
       },
     ],
   },
-
-  // --- 5. TŘÍDA: MATEMATIKA ---
   {
     id: 'g5_math_1',
     subjectId: 'matematika',

@@ -23,7 +23,8 @@ export type ExerciseType =
   | 'matching'
   | 'fill_blank'
   | 'poem_order'
-  | 'math_input';
+  | 'math_input'
+  | 'listening';
 
 export interface MultipleChoiceExercise {
   id: string;
@@ -33,11 +34,23 @@ export interface MultipleChoiceExercise {
   correctIndex: number;
   explanation?: string;
   hint?: string;
+  speechText?: string; // Optional English text to speak
+}
+
+export interface ListeningExercise {
+  id: string;
+  type: 'listening';
+  audioText: string; // English phrase to speak via TTS
+  instruction: string;
+  options: string[];
+  correctIndex: number;
+  explanation?: string;
 }
 
 export interface MatchingPair {
   left: string;
   right: string;
+  leftSpeech?: string; // Optional speech for left word (e.g. English word)
 }
 
 export interface MatchingExercise {
@@ -79,7 +92,8 @@ export type Exercise =
   | MatchingExercise
   | FillBlankExercise
   | PoemOrderExercise
-  | MathInputExercise;
+  | MathInputExercise
+  | ListeningExercise;
 
 export interface Lesson {
   id: string;
