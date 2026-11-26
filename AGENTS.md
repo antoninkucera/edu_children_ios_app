@@ -30,3 +30,7 @@ Educational mobile application ("home Duolingo") for children to practice school
   - AI generation from photos (textbook/notebook photo upload via camera + LLM parsing into interactive exercises).
   - Manual creation / custom question editor in the parent section.
   - Review & approval workflow before publishing exercises to the child's profile.
+- **External Storage & Materials (Google Drive):**
+  - Shared Folder: [Google Drive - Kate English](https://drive.google.com/drive/folders/1kKLMiGMi6W3ZShp2fPPOnhgka1vKnUiW)
+  - Subfolders: `Maty` (2nd grade) and `Adelka` (5th grade).
+  - Used for storing lesson summaries (.docx/PDF) from private tutor Kate and ingesting them into the app.
