@@ -1,10 +1,10 @@
 import { Lesson, ParentSettings, RewardItem, UserProfile } from '../types';
 import { INITIAL_LESSONS } from '../data/initialContent';
 
-const PROFILES_STORAGE_KEY = 'edu_app_profiles_v7';
-const ACTIVE_PROFILE_KEY = 'edu_app_active_profile_v7';
-const LESSONS_STORAGE_KEY = 'edu_app_lessons_v7';
-const PARENT_SETTINGS_KEY = 'edu_app_parent_settings_v7';
+const PROFILES_STORAGE_KEY = 'edu_app_profiles_v8';
+const ACTIVE_PROFILE_KEY = 'edu_app_active_profile_v8';
+const LESSONS_STORAGE_KEY = 'edu_app_lessons_v8';
+const PARENT_SETTINGS_KEY = 'edu_app_parent_settings_v8';
 
 const DEFAULT_REWARDS: RewardItem[] = [
   { id: 'r1', title: '30 minut hraní na konzoli / mobilu', costXp: 100, icon: 'Gamepad2', claimed: false },

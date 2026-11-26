@@ -10,6 +10,7 @@ import { ExerciseView } from '../components/ExerciseView';
 import { LeaderboardView } from '../components/LeaderboardView';
 import { RewardsView } from '../components/RewardsView';
 import { ParentView } from '../components/ParentView';
+import { DailyMixCard } from '../components/DailyMixCard';
 
 export default function HomePage() {
   const [mounted, setMounted] = useState(false);
@@ -102,6 +103,13 @@ export default function HomePage() {
                 <p className="text-xs text-slate-500 font-bold">Vyber si předmět a získej dnešní XP body:</p>
               </div>
             </div>
+
+            {/* Daily Quick Mix Banner */}
+            <DailyMixCard
+              profile={activeProfile}
+              lessons={allLessons}
+              onStartLesson={(lesson) => setActiveLesson(lesson)}
+            />
 
             <div className="grid grid-cols-1 gap-4">
               {gradeSubjects.map((subject) => {
