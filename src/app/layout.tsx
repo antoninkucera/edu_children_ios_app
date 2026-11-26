@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
+const isProd = process.env.NODE_ENV === 'production';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH !== undefined 
+  ? process.env.NEXT_PUBLIC_BASE_PATH 
+  : (isProd ? '/edu_children_ios_app' : '');
+
 export const metadata: Metadata = {
   title: 'Domácí Škola - Duolingo pro děti',
   description: 'Procvičování školních předmětů pro 2. a 5. třídu',
@@ -9,10 +14,10 @@ export const metadata: Metadata = {
     statusBarStyle: 'default',
     title: 'DomácíŠkola',
   },
-  manifest: '/manifest.json',
+  manifest: `${basePath}/manifest.json`,
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: `${basePath}/icon.svg`,
+    apple: `${basePath}/icon.svg`,
   },
 };
 

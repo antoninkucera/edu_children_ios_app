@@ -2,14 +2,14 @@
   "name": "Domácí Škola - Duolingo pro děti",
   "short_name": "DomácíŠkola",
   "description": "Zábavné procvičování školních předmětů pro 2. a 5. třídu",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#58CC02",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "icon.svg",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml"
     }
