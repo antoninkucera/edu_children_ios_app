@@ -198,7 +198,13 @@ export class AppStorage {
         localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify(INITIAL_LESSONS));
         return INITIAL_LESSONS;
       }
-      return JSON.parse(stored);
+      const parsed: Lesson[] = JSON.parse(stored);
+      const initialIds = new Set(INITIAL_LESSONS.map((l) => l.id));
+      // Zachováme vlastní lekce přidané rodiči a přimícháme aktuální lekce z kódu
+      const customLessons = parsed.filter((l) => !initialIds.has(l.id));
+      const merged = [...customLessons, ...INITIAL_LESSONS];
+      localStorage.setItem(LESSONS_STORAGE_KEY, JSON.stringify(merged));
+      return merged;
     } catch {
       return INITIAL_LESSONS;
     }
