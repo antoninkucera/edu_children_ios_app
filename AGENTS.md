@@ -11,12 +11,16 @@ Educational mobile application ("home Duolingo") for children to practice school
     - School: *Happy House 2 (3rd edition)* – Oxford University Press.
     - Private tutor Kate (*Kate English*): Custom lessons (Days of week, months, food, numbers, alphabet spelling, instructions) + Football English (FC Barcelona, Wolves, Lamine Yamal, Cristiano Ronaldo) + **Listening Comprehension (poslech)**.
   - **Poetry / Memorization (básničky):** Verse ordering, rhyme completion, memory training.
+  - **AI & Logic (`ai-logika`):** Step-by-step algorithms, ordering tasks, basic IF-THEN conditions, what AI is and how to ask it clearly.
+  - **Digital Compass & Life (`digitalni-kompas`):** Clickbait vs. reality, ads, online game safety, attention traps, growth mindset, real money in games.
 - **5th Grade (~11 years old - Adélka):**
   - **Mathematics (matematika):** *Matýskova matematika pro 5. ročník, 1. díl* (Učebnice a pracovní sešit, Nová škola - NNS). Focus topics: Trojčlenka (přímá a nepřímá úměrnost řešená přes 1 celek/jednotku), zlomky, velká čísla (miliony), písemné násobení dvojciferným činitelem, písemné dělení dvojciferným dělitelem, závorky a priorita operací, převody jednotek délky/hmotnosti/času, slovní úlohy o pohybu (s = v × t), geometrie (čtverec, obdélník, trojúhelník, nerovnost), úvod do desetinných čísel.
   - **Czech Language (český jazyk):** *Český jazyk 5* (Učebnice a pracovní sešit 1. díl s Růžinkou a Oskarem, Nová škola - NNS). Focus topics: Shoda přísudku s podmětem (několikanásobný podmět, přednost mužského životného rodu, střední rod v mn. čísle -a), vyjmenovaná slova (chytáky a významové dvojice), slovní druhy a mluvnické kategorie, stavba slova (předpony s-/z-/vz-, zdvojené -nn-).
   - **Natural Sciences (přírodověda):** *Přírodověda 5 – Člověk a jeho svět* (7. aktualizované vydání, Nová škola - NNS). Focus topics: Vesmír a Sluneční soustava, Planeta Země (střídání dne a noci, roční období), Neživá příroda (nerosty a horniny), Lidské tělo (kostra, svaly, krevní oběh, dýchání, smysly).
   - **English (angličtina):** *Project Explore Starter* (Oxford University Press - Sarah Phillips, Paul Shipton, Student's Book & Workbook). Focus topics: School, hobbies, everyday routines, food, listening comprehension.
   - **Homeland Studies (vlastivěda):** Významné události českých dějin (od Marie Terezie, národního obrození, vzniku ČSR 1918 po současnost) a zeměpis ČR (kraje, pohoří, řeky).
+  - **AI & Logic (`ai-logika`):** How LLMs work, AI hallucinations & fact-checking, prompting (Role + Task + Context + Format), AI as a study tutor, problem decomposition & loops.
+  - **Digital Compass & Life (`digitalni-kompas`):** Fake news & AI deepfakes, fact vs. opinion, phishing & digital footprint, dopamine/attention hygiene, exam stress breathing, budgeting & financial literacy.
 
 ## Gamification & Motivation
 - **Core Loop & XP:** XP points for completed lessons, accuracy bonuses, streak counters (denní řada), and levels/badges.

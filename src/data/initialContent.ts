@@ -34,6 +34,22 @@ export const SUBJECTS: SubjectMeta[] = [
     iconName: 'BookHeart',
     description: 'Trénink paměti, rýmy a básně do školy',
   },
+  {
+    id: 'ai-logika',
+    name: 'AI & Logika',
+    grade: 2,
+    color: 'from-violet-500 to-purple-600',
+    iconName: 'Cpu',
+    description: 'Jak přemýšlí robot, algoritmy a jak se správně ptát AI',
+  },
+  {
+    id: 'digitalni-kompas',
+    name: 'Digitální kompas & Život',
+    grade: 2,
+    color: 'from-cyan-500 to-teal-600',
+    iconName: 'ShieldCheck',
+    description: 'Bezpečí v online hrách, reklamy, pozornost a peníze',
+  },
 
   // 5th Grade Subjects (Adélka)
   {
@@ -75,6 +91,22 @@ export const SUBJECTS: SubjectMeta[] = [
     color: 'from-indigo-400 to-purple-600',
     iconName: 'MapPin',
     description: 'Významné události českých dějin, 1918, kraje a mapy',
+  },
+  {
+    id: 'ai-logika',
+    name: 'AI & Logika',
+    grade: 5,
+    color: 'from-violet-500 to-purple-600',
+    iconName: 'Cpu',
+    description: 'Jak funguje AI, halucinace, promptování a algoritmické myšlení',
+  },
+  {
+    id: 'digitalni-kompas',
+    name: 'Digitální kompas & Život',
+    grade: 5,
+    color: 'from-cyan-500 to-teal-600',
+    iconName: 'ShieldCheck',
+    description: 'Fake news, deepfakes, soukromí, pozornost a peníze',
   },
 ];
 
@@ -1335,6 +1367,259 @@ export const INITIAL_LESSONS: Lesson[] = [
   },
 
   // =========================================================================
+  // 2. TŘÍDA: AI & LOGIKA
+  // =========================================================================
+  {
+    id: 'g2_ai_algoritmus',
+    subjectId: 'ai-logika',
+    grade: 2,
+    title: 'Jak přemýšlí robot (Algoritmus krok za krokem)',
+    description: 'Přesný návod pro robota, pořadí kroků a hledání chyby v postupu.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g2_ai_alg1',
+        type: 'multiple_choice',
+        question: 'Co je to „algoritmus“ v informatice?',
+        options: [
+          'Přesný návod krok za krokem, jak vyřešit nějaký úkol',
+          'Druh fotbalového míče',
+          'Tajné heslo do tabletu',
+          'Pokazená baterie v robotovi',
+        ],
+        correctIndex: 0,
+        explanation: 'Algoritmus je jako recept na palačinky nebo přesný návod pro robota – záleží na pořadí každého kroku!',
+      },
+      {
+        id: 'g2_ai_alg2',
+        type: 'poem_order',
+        title: 'Algoritmus: Ranní čištění zubů',
+        author: 'Logika pro robota',
+        scrambledLines: [
+          'Vyčistím si zuby kartáčkem.',
+          'Vezmu zubní kartáček do ruky.',
+          'Vypláchnu si pusu vodou.',
+          'Vymáčknu na kartáček trochu pasty.',
+        ],
+        correctOrder: [1, 3, 0, 2],
+      },
+      {
+        id: 'g2_ai_alg3',
+        type: 'multiple_choice',
+        question: 'Robot dostal příkaz: „1. Obuj si boty. 2. Obuj si ponožky.“ Proč je v programu chyba (bug)?',
+        options: [
+          'Kroky jsou ve špatném pořadí – ponožky patří pod boty!',
+          'Robot nemá nohy',
+          'Chybí tam příkaz na spaní',
+        ],
+        correctIndex: 0,
+        explanation: 'Když počítač nebo robot udělá kroky ve špatném pořadí, vznikne chyba (anglicky „bug“).',
+      },
+    ],
+  },
+  {
+    id: 'g2_ai_podminky',
+    subjectId: 'ai-logika',
+    grade: 2,
+    title: 'Podmínky ze života (KDYŽ – TAK – JINAK)',
+    description: 'Jak se počítač rozhoduje podle toho, co se právě děje.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g2_ai_pod1',
+        type: 'fill_blank',
+        instruction: 'Doplň správná slova do podmínky pro robota:',
+        sentenceWithBlanks: '______ na semaforu svítí červená, ______ zastav a čekej.',
+        optionsPool: ['KDYŽ', 'TAK', 'PROČ', 'NIKDY'],
+        correctAnswers: ['KDYŽ', 'TAK'],
+        explanation: 'Počítač pracuje s pravidlem KDYŽ (nastane situace), TAK (udělej akci).',
+      },
+      {
+        id: 'g2_ai_pod2',
+        type: 'multiple_choice',
+        question: 'Pravidlo zní: „KDYŽ venku prší, TAK si vezmu deštník, JINAK si vezmu kšiltovku.“ Venku svítí sluníčko. Co si vezmeš?',
+        options: ['Kšiltovku', 'Deštník', 'Nic', 'Obojí'],
+        correctIndex: 0,
+        explanation: 'Protože neprší, podmínka neplatí a použije se větev JINAK -> kšiltovka.',
+      },
+      {
+        id: 'g2_ai_pod3',
+        type: 'matching',
+        instruction: 'Spoj podmínku KDYŽ se správným výsledkem TAK:',
+        pairs: [
+          { left: 'KDYŽ mám vybitý tablet', right: 'TAK ho dám na nabíječku' },
+          { left: 'KDYŽ je tma v pokoji', right: 'TAK rozsvítím lampičku' },
+          { left: 'KDYŽ zazvoní zvonek', right: 'TAK začíná vyučování' },
+          { left: 'KDYŽ skončí zápas', right: 'TAK poděkujeme soupeři' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'g2_ai_zaklady',
+    subjectId: 'ai-logika',
+    grade: 2,
+    title: 'Co je umělá inteligence (AI) a jak se jí ptát',
+    description: 'Má AI city? Jak funguje a jak napsat dobré zadání.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g2_ai_z1',
+        type: 'multiple_choice',
+        question: 'Jak vlastně funguje umělá inteligence (třeba ChatGPT nebo Gemini), když ti odpovídá?',
+        options: [
+          'Je to chytrý program, který přečetl miliony textů a hádá nejvhodnější slova',
+          'Uvnitř počítače sedí malý človíček a rychle píše',
+          'AI je živá bytost, která má vlastní pocity a rodinu',
+        ],
+        correctIndex: 0,
+        explanation: 'AI je počítačový program. Nemá vlastní pocity ani mozek jako člověk – učí se z obrovského množství dat.',
+      },
+      {
+        id: 'g2_ai_z2',
+        type: 'multiple_choice',
+        question: 'Chceš po AI pohádku před spaním. Které zadání (prompt) jí dá lepší výsledek?',
+        options: [
+          '„Vymysli krátkou veselou pohádku o klukovi, který hraje fotbal v Barceloně.“',
+          '„Napiš něco.“',
+          '„Pohádka.“',
+        ],
+        correctIndex: 0,
+        explanation: 'Čím přesněji AI popíšeš, co chceš (téma, délku, hrdinu), tím lepší výsledek vymyslí.',
+      },
+      {
+        id: 'g2_ai_z3',
+        type: 'multiple_choice',
+        question: 'Může si umělá inteligence někdy něco vymyslet nebo se splést?',
+        options: [
+          'Ano, občas se splete, proto je důležité si důležité věci ověřit u rodičů nebo v knize',
+          'Ne, počítač nikdy nedělá chyby',
+          'Jen v neděli, když má volno',
+        ],
+        correctIndex: 0,
+        explanation: 'I ta nejchytřejší AI může udělat chybu nebo si něco domyslet.',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 2. TŘÍDA: DIGITÁLNÍ KOMPAS & ŽIVOT
+  // =========================================================================
+  {
+    id: 'g2_dk_clickbait',
+    subjectId: 'digitalni-kompas',
+    grade: 2,
+    title: 'Clickbait, reklama a pravda na internetu',
+    description: 'Proč mají videa křiklavé nadpisy a jak poznat reklamu.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g2_dk_c1',
+        type: 'multiple_choice',
+        question: 'Vidíš video s nápisem: „NEUVĚŘITELNÉ! NAŠEL JSEM POKLAD ZA MILION V PÍSKOVIŠTI!!!“ Proč má takový nadpis?',
+        options: [
+          'Je to „clickbait“ (lákadlo na kliknutí) – autor chce jen, aby na video kliklo co nejvíc lidí',
+          'Je to zaručeně 100% pravda',
+          'Autor neumí psát malými písmeny',
+        ],
+        correctIndex: 0,
+        explanation: 'Přehnané nadpisy, velké nápisy a šokované obličeje na obrázku jsou triky, jak tě nalákat ke kliknutí.',
+      },
+      {
+        id: 'g2_dk_c2',
+        type: 'multiple_choice',
+        question: 'Tvůj oblíbený youtuber říká: „Tahle nová hračka je nejlepší na světě, všichni si ji kupte!“ Co by sis měl uvědomit?',
+        options: [
+          'Může to být placená reklama – firma mu zaplatila, aby hračku pochválil',
+          'Musím ji hned mít, jinak nebudu mít kamarády',
+          'Youtuber vždycky říká jen to, co si sám koupil',
+        ],
+        correctIndex: 0,
+        explanation: 'Na internetu je hodně skrytých i označených reklam. Vždy se zamysli, jestli to opravdu potřebuješ.',
+      },
+    ],
+  },
+  {
+    id: 'g2_dk_bezpeci',
+    subjectId: 'digitalni-kompas',
+    grade: 2,
+    title: 'Bezpečí v online hrách a tajné údaje',
+    description: 'Co na internet nikdy nepatří a kdo je cizí hráč.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g2_dk_b1',
+        type: 'multiple_choice',
+        question: 'V online hře ti cizí hráč napíše: „Pošli mi svoje heslo a kde bydlíš, dám ti zadarmo super skin!“ Co uděláš?',
+        options: [
+          'Nikdy mu nic nepošlu, hru zavřu a řeknu to rodičům',
+          'Napíšu mu heslo, protože chci ten skin',
+          'Pošlu mu aspoň adresu školy',
+        ],
+        correctIndex: 0,
+        explanation: 'Heslo, adresa, telefon a fotky jsou tajné údaje. Nikdo hodný je po tobě za dárek ve hře chtít nebude!',
+      },
+      {
+        id: 'g2_dk_b2',
+        type: 'matching',
+        instruction: 'Roztřiď, co smíš napsat do přezdívky a co je TAJNÉ:',
+        pairs: [
+          { left: 'Oblíbené zvíře (např. Lev)', right: 'Bezpečné do přezdívky' },
+          { left: 'Tvoje heslo a PIN', right: 'Přísně tajné (nikdy nesdílet)' },
+          { left: 'Adresa, kde bydlíš', right: 'Přísně tajné (nikdy nesdílet)' },
+          { left: 'Oblíbená barva', right: 'Bezpečné do přezdívky' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'g2_dk_pozornost_penize',
+    subjectId: 'digitalni-kompas',
+    grade: 2,
+    title: 'Zloději času, klidná hlava a peníze ve hrách',
+    description: 'Proč se krátká videa pouštějí sama dál a co stojí herní mince.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g2_dk_p1',
+        type: 'multiple_choice',
+        question: 'Proč se na telefonu nebo tabletu po skončení jednoho krátkého videa hned samo spustí další?',
+        options: [
+          'Aby tě aplikace udržela u obrazovky co nejdéle a ztratil jsi pojem o čase',
+          'Protože by se jinak rozbil displej',
+          'Aby se rychleji dobila baterka',
+        ],
+        correctIndex: 0,
+        explanation: 'Automatické přehrávání je past na pozornost. Proto je dobré si říct předem, kolik videí si pustíš, a pak tablet vypnout.',
+      },
+      {
+        id: 'g2_dk_p2',
+        type: 'multiple_choice',
+        question: 'Když se ti něco nepovede (třeba těžký příklad nebo gól v zápase), co nejvíc pomůže?',
+        options: [
+          'Zhluboka se nadechnout, uklidnit se a zkusit to znovu – chybami se mozek učí',
+          'Rozbít ovladač a už to nikdy nezkoušet',
+          'Říct si, že jsem úplně hloupý',
+        ],
+        correctIndex: 0,
+        explanation: 'Každý skvělý fotbalista i programátor udělal tisíce chyb, než se to naučil. Chyba je trénink!',
+      },
+      {
+        id: 'g2_dk_p3',
+        type: 'multiple_choice',
+        question: 'Ve hře „zdarma“ chceš koupit nový oblek (skin) pro postavičku za 200 korun. Co je pravda?',
+        options: [
+          'Jsou to skutečné peníze rodičů, za které se dá koupit třeba jídlo nebo výlet – vždy se nejdřív zeptám',
+          'Herní peníze nic nestojí, jen se klikne',
+          'Koupím to tajně, ono se to nepozná',
+        ],
+        correctIndex: 0,
+        explanation: 'Digitální věci ve hrách stojí opravdové peníze. Vždy je potřeba souhlas rodičů.',
+      },
+    ],
+  },
+
+  // =========================================================================
   // 5. TŘÍDA (ADÉLKA): MATEMATIKA, ČESKÝ JAZYK, PŘÍRODOVĚDA, ANGLIČTINA, VLASTIVĚDA
   // =========================================================================
 
@@ -2309,6 +2594,282 @@ export const INITIAL_LESSONS: Lesson[] = [
         options: ['Vltava (430 km)', 'Labe', 'Morava', 'Odra'],
         correctIndex: 0,
         explanation: 'Vltava je s délkou 430 km nejdelší řekou protékající územím České republiky.',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 5. TŘÍDA: AI & LOGIKA
+  // =========================================================================
+  {
+    id: 'g5_ai_llm_halucinace',
+    subjectId: 'ai-logika',
+    grade: 5,
+    title: 'Jak funguje AI a proč někdy „halucinuje“',
+    description: 'Jazykové modely, pravděpodobnost a proč musíme AI kontrolovat.',
+    xpReward: 40,
+    exercises: [
+      {
+        id: 'g5_ai_h1',
+        type: 'multiple_choice',
+        question: 'Co znamená pojem „halucinace“ u umělé inteligence (např. ChatGPT nebo Gemini)?',
+        options: [
+          'Situace, kdy si AI sebevědomě vymyslí nepravdivou informaci, která zní velmi přesvědčivě',
+          'Když se počítači přehřeje procesor',
+          'Když AI odmítne odpovědět na otázku',
+          'Speciální efekt při generování obrázků',
+        ],
+        correctIndex: 0,
+        explanation: 'Jazykový model funguje na principu předpovídání nejpravděpodobnějšího dalšího slova – neví sám od sebe, co je pravda, takže si občas fakta „domyslí“.',
+      },
+      {
+        id: 'g5_ai_h2',
+        type: 'fill_blank',
+        instruction: 'Doplň správná slova do vysvětlení funkce AI:',
+        sentenceWithBlanks: 'Umělá inteligence nemá vlastní ______ , ale učí se vzory z obrovského množství ______ .',
+        optionsPool: ['rozum a pocity', 'dat a textů', 'baterie', 'kamarádů'],
+        correctAnswers: ['rozum a pocity', 'dat a textů'],
+        explanation: 'AI je statistický model natrénovaný na datech – nepřemýšlí ani necítí jako člověk.',
+      },
+      {
+        id: 'g5_ai_h3',
+        type: 'multiple_choice',
+        question: 'AI ti napíše do referátu z vlastivědy rok založení města, ale ty si nejsi jistá. Co uděláš?',
+        options: [
+          'Ověřím si ten údaj ještě v učebnici nebo na důvěryhodném webu (např. encyklopedie)',
+          'Věřím jí na 100 %, protože je chytřejší než učitelka',
+          'Vymyslím si jiné datum',
+        ],
+        correctIndex: 0,
+        explanation: 'Zlaté pravidlo práce s AI: Důvěřuj, ale prověřuj – zvlášť u dat, letopočtů a definic do školy!',
+      },
+    ],
+  },
+  {
+    id: 'g5_ai_promptovani',
+    subjectId: 'ai-logika',
+    grade: 5,
+    title: 'Umění promptování a AI jako chytrý učitel',
+    description: 'Jak napsat skvělý prompt a jak se pomocí AI učit (místo opisování).',
+    xpReward: 40,
+    exercises: [
+      {
+        id: 'g5_ai_pr1',
+        type: 'matching',
+        instruction: 'Spoj 4 části dokonalého zadání (promptu) pro AI s příkladem:',
+        pairs: [
+          { left: '1. Role (kdo má být AI)', right: '„Jsi trpělivá učitelka matematiky.“' },
+          { left: '2. Úkol (co má udělat)', right: '„Vysvětli mi trojčlenku.“' },
+          { left: '3. Kontext (pro koho)', right: '„Jsem v 5. třídě a pletu si přímou a nepřímou úměru.“' },
+          { left: '4. Formát (jak to má vypadat)', right: '„Napiš to ve 3 krocích na příkladu s jablky.“' },
+        ],
+      },
+      {
+        id: 'g5_ai_pr2',
+        type: 'multiple_choice',
+        question: 'Který způsob použití AI ti doopravdy pomůže před zítřejší písemkou?',
+        options: [
+          '„Vymysli mi 5 cvičných příkladů na zlomky, počkej na moje odpovědi a pak mi je zkontroluj.“',
+          '„Vyřeš za mě celý pracovní sešit, ať to mám bez práce.“',
+          '„Napiš slohovku o prázdninách, kterou jen zkopíruji.“',
+        ],
+        correctIndex: 0,
+        explanation: 'Když AI použiješ jako osobního trenéra a necháš se od ní vyzkoušet, látku opravdu pochopíš a u testu zazáříš.',
+      },
+      {
+        id: 'g5_ai_pr3',
+        type: 'multiple_choice',
+        question: 'Proč není bezpečné posílat do veřejné AI svoje celé jméno, adresu nebo fotku občanky?',
+        options: [
+          'Zadané údaje se mohou ukládat na cizích serverech nebo sloužit k dalšímu učení modelu',
+          'AI by z toho dostala virus',
+          'Text by se přeložil do angličtiny',
+        ],
+        correctIndex: 0,
+        explanation: 'Do AI chatu nikdy nevkládáme osobní údaje, hesla ani soukromé rodinné informace.',
+      },
+    ],
+  },
+  {
+    id: 'g5_ai_algoritmicke_mysleni',
+    subjectId: 'ai-logika',
+    grade: 5,
+    title: 'Algoritmické myšlení: Rozklad problému a cykly',
+    description: 'Dekompozice velkého úkolu, opakování (cyklus) a větvení.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g5_ai_am1',
+        type: 'multiple_choice',
+        question: 'Máš velký úkol: „Připravit narozeninovou oslavu.“ Co v informatice znamená „dekompozice“ (rozklad problému)?',
+        options: [
+          'Rozdělení velkého úkolu na malé, snadno splnitelné části (pozvánky, dort, hudba, hry)',
+          'Odložení úkolu na poslední chvíli',
+          'Smazání všech souborů v počítači',
+        ],
+        correctIndex: 0,
+        explanation: 'Dekompozice je klíčová dovednost programátorů i v běžném životě – z velkého strašáka uděláš malé zvládnutelné kroky.',
+      },
+      {
+        id: 'g5_ai_am2',
+        type: 'multiple_choice',
+        question: 'Programátor potřebuje, aby postavička ve hře udělala 10 kroků dopředu. Co je nejchytřejší řešení?',
+        options: [
+          'Použít cyklus (smyčku): „Opakuj 10×: udělej 1 krok dopředu“',
+          'Napsat příkaz „udělej krok“ desetkrát pod sebe',
+          'Nechat postavičku stát na místě',
+        ],
+        correctIndex: 0,
+        explanation: 'Cyklus (loop) šetří čas a zpřehledňuje kód – počítač rád opakuje věci za nás.',
+      },
+      {
+        id: 'g5_ai_am3',
+        type: 'matching',
+        instruction: 'Spoj pojem z programování s jeho významem:',
+        pairs: [
+          { left: 'Sekvence', right: 'Přesné pořadí kroků za sebou' },
+          { left: 'Cyklus (Loop)', right: 'Opakování stejného příkazu vícekrát' },
+          { left: 'Podmínka (IF – ELSE)', right: 'Rozhodnutí podle toho, zda něco platí' },
+          { left: 'Debugging', right: 'Hledání a oprava chyb v postupu' },
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 5. TŘÍDA: DIGITÁLNÍ KOMPAS & ŽIVOT
+  // =========================================================================
+  {
+    id: 'g5_dk_fakenews',
+    subjectId: 'digitalni-kompas',
+    grade: 5,
+    title: 'Fake News, dezinformace a AI deepfakes',
+    description: 'Jak ověřovat zprávy, poznat manipulaci emocemi a podvržené fotky.',
+    xpReward: 40,
+    exercises: [
+      {
+        id: 'g5_dk_fn1',
+        type: 'multiple_choice',
+        question: 'Narazíš na článek se šokujícím nadpisem, ze kterého máš hned strach nebo vztek. Co je první krok kritického myšlení?',
+        options: [
+          'Zastavit se a zkontrolovat zdroj (kdo to napsal, jestli o tom píšou i seriózní média a kdy to vyšlo)',
+          'Okamžitě to přeposlat všem spolužákům, ať to vědí',
+          'Přečíst jen nadpis a uvěřit mu',
+        ],
+        correctIndex: 0,
+        explanation: 'Fake news úmyslně útočí na silné emoce (strach, vztek), aby lidé přestali přemýšlet a zprávu sdíleli bez ověření.',
+      },
+      {
+        id: 'g5_dk_fn2',
+        type: 'matching',
+        instruction: 'Jak poznat obrázek nebo video vytvořené umělou inteligencí (AI podvrh / deepfake)?',
+        pairs: [
+          { left: 'Počet prstů a zuby', right: 'AI často plete počet prstů nebo tvar rukou' },
+          { left: 'Text na pozadí', right: 'Nápisy na cedulích bývají nesmyslné klikyháky' },
+          { left: 'Kůže a světlo', right: 'Obličej vypadá nepřirozeně hladce jako z plastu' },
+          { left: 'Chybějící zdroj', right: 'Nikdo jiný důvěryhodný událost nepotvrdil' },
+        ],
+      },
+      {
+        id: 'g5_dk_fn3',
+        type: 'multiple_choice',
+        question: 'Jaký je rozdíl mezi „názorem“ a „faktem“?',
+        options: [
+          'Fakt se dá ověřit a dokázat (např. Sněžka má 1603 m), názor je jen něčí pocit nebo preference',
+          'Názor je vždy pravdivější než fakt',
+          'Mezi faktem a názorem není žádný rozdíl',
+        ],
+        correctIndex: 0,
+        explanation: 'V diskuzích na internetu lidé často vydávají svůj osobní názor za nezpochybnitelný fakt.',
+      },
+    ],
+  },
+  {
+    id: 'g5_dk_kyberbezpecnost',
+    subjectId: 'digitalni-kompas',
+    grade: 5,
+    title: 'Kyberbezpečnost, phishing a digitální stopa',
+    description: 'Falešné zprávy o výhrách, silná hesla a co po nás zůstává na síti.',
+    xpReward: 40,
+    exercises: [
+      {
+        id: 'g5_dk_kb1',
+        type: 'multiple_choice',
+        question: 'Přijde ti zpráva: „Gratulujeme! Vyhrála jsi nejnovější iPhone, jen do 10 minut klikni na tento odkaz a zadej údaje karty rodičů.“ O co jde?',
+        options: [
+          'Phishing (internetový podvod, který z tebe chce vylákat citlivé údaje)',
+          'Skutečná soutěž, kde rozdávají mobily zadarmo',
+          'Aktualizace systému iOS',
+        ],
+        correctIndex: 0,
+        explanation: 'Podvodníci vždy spěchají („jen do 10 minut!“) a slibují pohádkovou výhru. Na takové odkazy nikdy neklikej.',
+      },
+      {
+        id: 'g5_dk_kb2',
+        type: 'fill_blank',
+        instruction: 'Doplň pravidlo o digitální stopě:',
+        sentenceWithBlanks: 'Co jednou nahraješ na internet, to tam může zůstat ______ – i když to později ______ .',
+        optionsPool: ['navždy', 'smažeš', 'jen na 5 minut', 'skryješ'],
+        correctAnswers: ['navždy', 'smažeš'],
+        explanation: 'Kdokoliv si může udělat snímek obrazovky (screenshot). Proto sdílej jen to, za co se nebudeš stydět ani za 5 let.',
+      },
+      {
+        id: 'g5_dk_kb3',
+        type: 'multiple_choice',
+        question: 'Které heslo je nejbezpečnější?',
+        options: [
+          'Dlouhá věta nebo kombinace slov, čísel a znaků (např. ModraKocka!Skace26)',
+          '123456',
+          'adelka2015',
+          'heslo',
+        ],
+        correctIndex: 0,
+        explanation: 'Krátká hesla nebo jméno s rokem narození prolomí program za zlomek sekundy. Ideální je dlouhá heslová fráze a jiná pro každou službu.',
+      },
+    ],
+  },
+  {
+    id: 'g5_dk_pozornost_stres',
+    subjectId: 'digitalni-kompas',
+    grade: 5,
+    title: 'Pozornost, zvládání stresu a chytré finance',
+    description: 'Jak funguje dopaminová past, práce s chybou a rozpočet.',
+    xpReward: 35,
+    exercises: [
+      {
+        id: 'g5_dk_ps1',
+        type: 'multiple_choice',
+        question: 'Proč máme u nekonečného scrollování krátkých videí (Reels/Shorts/TikTok) pocit, že uteklo 5 minut, a přitom už je hodina?',
+        options: [
+          'Algoritmus vybírá videa přesně na míru a dává mozku malé dávky dopaminu, aby si přál další a další',
+          'Hodiny v mobilu jdou při videích rychleji',
+          'Telefon šetří baterii zpomalením času',
+        ],
+        correctIndex: 0,
+        explanation: 'Aplikace jsou navržené týmy psychologů a programátorů tak, aby udržely tvoji pozornost. Pomáhá nastavit si časovač nebo dát mobil při učení do jiného pokoje.',
+      },
+      {
+        id: 'g5_dk_ps2',
+        type: 'multiple_choice',
+        question: 'Před důležitou písemkou cítíš trému a buší ti srdce. Co vědecky nejlépe uklidní nervový systém během 30 sekund?',
+        options: [
+          'Pomalé krabicové dýchání (4 s nádech – 4 s zádrž – 4 s výdech – 4 s pauza)',
+          'Rychle si projíždět sociální sítě',
+          'Říkat si, že to určitě pokazím',
+        ],
+        correctIndex: 0,
+        explanation: 'Pomalý a delší výdech dává mozku signál, že nejsi v nebezpečí, a vrátí ti soustředění.',
+      },
+      {
+        id: 'g5_dk_ps3',
+        type: 'matching',
+        instruction: 'Roztřiď pojmy z finanční gramotnosti:',
+        pairs: [
+          { left: 'Potřeba', right: 'Zimní bunda, jídlo, školní pomůcky' },
+          { left: 'Přání', right: 'Nový obal na mobil nebo herní skin' },
+          { left: 'Rozpočet', right: 'Plán, kolik peněz mám a za co je utratím' },
+          { left: 'Rezerva', right: 'Peníze odložené bokem na nečekané výdaje' },
+        ],
       },
     ],
   },

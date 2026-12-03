@@ -7,7 +7,9 @@ export type SubjectId =
   | 'prvouka'
   | 'vlastiveda'
   | 'prirodoveda'
-  | 'cesky-jazyk';
+  | 'cesky-jazyk'
+  | 'ai-logika'
+  | 'digitalni-kompas';
 
 export interface SubjectMeta {
   id: SubjectId;

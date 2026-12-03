@@ -12,6 +12,8 @@ import {
   Trees,
   Binary,
   BookOpen,
+  Cpu,
+  ShieldCheck,
   CheckCircle2,
   Play,
 } from 'lucide-react';
@@ -46,6 +48,10 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
         return <Trees {...props} />;
       case 'Binary':
         return <Binary {...props} />;
+      case 'Cpu':
+        return <Cpu {...props} />;
+      case 'ShieldCheck':
+        return <ShieldCheck {...props} />;
       case 'BookOpen':
       default:
         return <BookOpen {...props} />;

@@ -323,6 +323,8 @@ export const ParentView: React.FC<ParentViewProps> = ({ profiles, onClose, onRef
                       <option value="anglictina">Angličtina</option>
                       <option value="basnicky">Básničky</option>
                       <option value="prvouka">Prvouka</option>
+                      <option value="ai-logika">AI &amp; Logika</option>
+                      <option value="digitalni-kompas">Digitální kompas &amp; Život</option>
                     </>
                   ) : (
                     <>
@@ -330,6 +332,9 @@ export const ParentView: React.FC<ParentViewProps> = ({ profiles, onClose, onRef
                       <option value="prirodoveda">Přírodověda</option>
                       <option value="matematika">Matematika</option>
                       <option value="cesky-jazyk">Český jazyk</option>
+                      <option value="anglictina">Angličtina</option>
+                      <option value="ai-logika">AI &amp; Logika</option>
+                      <option value="digitalni-kompas">Digitální kompas &amp; Život</option>
                     </>
                   )}
                 </select>
@@ -438,6 +443,8 @@ export const ParentView: React.FC<ParentViewProps> = ({ profiles, onClose, onRef
                       <option value="anglictina">Angličtina</option>
                       <option value="basnicky">Básničky</option>
                       <option value="prvouka">Prvouka</option>
+                      <option value="ai-logika">AI &amp; Logika</option>
+                      <option value="digitalni-kompas">Digitální kompas &amp; Život</option>
                     </>
                   ) : (
                     <>
@@ -445,6 +452,9 @@ export const ParentView: React.FC<ParentViewProps> = ({ profiles, onClose, onRef
                       <option value="prirodoveda">Přírodověda</option>
                       <option value="matematika">Matematika</option>
                       <option value="cesky-jazyk">Český jazyk</option>
+                      <option value="anglictina">Angličtina</option>
+                      <option value="ai-logika">AI &amp; Logika</option>
+                      <option value="digitalni-kompas">Digitální kompas &amp; Život</option>
                     </>
                   )}
                 </select>
